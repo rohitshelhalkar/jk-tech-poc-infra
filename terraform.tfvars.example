@@ -1,0 +1,158 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and customize the values for your deployment
+# 
+# IMPORTANT: 
+# - Never commit terraform.tfvars to version control as it contains sensitive information
+# - Add terraform.tfvars to your .gitignore file
+# - Use environment-specific variable files for different deployments
+
+# Project Configuration
+project_name = "user-doc-api"
+environment  = "dev"
+owner        = "DevOps Team"
+aws_region   = "us-west-2"
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# Public subnets for load balancer (minimum 2 for high availability)
+public_subnets = [
+  "10.0.1.0/24",   # us-west-2a
+  "10.0.2.0/24"    # us-west-2b
+]
+
+# Private subnets for application (minimum 2 for high availability)
+private_subnets = [
+  "10.0.10.0/24",  # us-west-2a
+  "10.0.20.0/24"   # us-west-2b
+]
+
+# Database subnets (minimum 2 for RDS Multi-AZ)
+database_subnets = [
+  "10.0.100.0/24", # us-west-2a
+  "10.0.200.0/24"  # us-west-2b
+]
+
+# Enable NAT Gateway for private subnet internet access
+enable_nat_gateway = true
+
+# Enable VPN Gateway (set to true if you need VPN connectivity)
+enable_vpn_gateway = false
+
+# Security Configuration
+# IMPORTANT: Restrict this to your office/home IP ranges in production
+allowed_cidr_blocks = [
+  "0.0.0.0/0"  # Allow all IPs (NOT recommended for production)
+  # Examples for restricting access:
+  # "203.0.113.0/24",    # Your office IP range
+  # "198.51.100.0/24"    # Your home IP range
+]
+
+# Database Configuration
+db_engine_version           = "15.4"
+db_instance_class          = "db.t3.micro"  # Use db.r5.large or larger for production
+db_allocated_storage       = 20
+db_backup_retention_period = 7
+db_backup_window          = "03:00-04:00"      # UTC time
+db_maintenance_window     = "sun:04:00-sun:05:00"  # UTC time
+
+# Database Credentials
+# IMPORTANT: Change these default values!
+db_master_username = "postgres"
+db_master_password = "YourSecureDBPassword123!"  # CHANGE THIS!
+
+# EFS Configuration
+efs_performance_mode = "generalPurpose"  # or "maxIO" for high IOPS
+efs_throughput_mode  = "bursting"        # or "provisioned"
+
+# ECS Configuration
+ecs_min_capacity     = 1    # Minimum number of tasks
+ecs_max_capacity     = 5    # Maximum number of tasks
+ecs_desired_capacity = 2    # Desired number of tasks
+
+# Auto-scaling thresholds
+ecs_cpu_threshold    = 70   # Scale up when CPU > 70%
+ecs_memory_threshold = 80   # Scale up when memory > 80%
+
+# Application Configuration
+# IMPORTANT: Generate a strong JWT secret!
+jwt_secret = "your-super-secret-jwt-key-at-least-32-characters-long-change-this!"
+
+# Use mock ingestion service (set to "false" to use external service)
+use_mock_ingest = "true"
+
+# SSL/TLS Configuration
+# IMPORTANT: Create an ACM certificate first and provide its ARN
+ssl_certificate_arn = ""
+# Example: "arn:aws:acm:us-west-2:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+
+# DNS Configuration (optional)
+create_route53_record = false
+route53_zone_id      = ""     # Required if create_route53_record = true
+domain_name          = ""     # Required if create_route53_record = true
+# Example values:
+# route53_zone_id = "Z1234567890ABC"
+# domain_name     = "api.yourdomain.com"
+
+# Monitoring Configuration (optional)
+sns_topic_arn = ""
+# Example: "arn:aws:sns:us-west-2:123456789012:alerts"
+
+# Container Configuration
+container_image_tag = "latest"
+
+# Cost Optimization
+enable_spot_instances = false  # Set to true for development to save costs
+
+# Feature Flags
+enable_cloudfront   = false  # Enable CloudFront CDN
+enable_waf         = false  # Enable AWS WAF
+enable_backup_vault = false  # Enable AWS Backup
+
+# Environment-specific overrides
+environment_config = {
+  # Uncomment and modify as needed for your environment
+  # instance_class     = "db.t3.small"
+  # min_capacity      = 2
+  # max_capacity      = 10
+  # enable_monitoring = true
+  # backup_retention  = 14
+}
+
+# Additional Examples for Different Environments:
+
+# Development Environment Example:
+# environment         = "dev"
+# db_instance_class  = "db.t3.micro"
+# ecs_min_capacity   = 1
+# ecs_max_capacity   = 3
+# ecs_desired_capacity = 1
+# enable_spot_instances = true
+
+# Staging Environment Example:
+# environment         = "staging"
+# db_instance_class  = "db.t3.small"
+# ecs_min_capacity   = 1
+# ecs_max_capacity   = 5
+# ecs_desired_capacity = 2
+# enable_backup_vault = true
+
+# Production Environment Example:
+# environment         = "prod"
+# db_instance_class  = "db.r5.large"
+# ecs_min_capacity   = 2
+# ecs_max_capacity   = 10
+# ecs_desired_capacity = 3
+# db_backup_retention_period = 30
+# enable_cloudfront   = true
+# enable_waf         = true
+# enable_backup_vault = true
+# allowed_cidr_blocks = ["203.0.113.0/24"]  # Your office IP range
+
+# Notes:
+# 1. Always use strong passwords and rotate them regularly
+# 2. Enable MFA for AWS accounts with access to this infrastructure
+# 3. Review and adjust security groups and CIDR blocks for your needs
+# 4. Monitor costs using AWS Cost Explorer and set up billing alerts
+# 5. Regularly update instance types and configurations for optimization
+# 6. Use AWS Secrets Manager for production deployments instead of plain text passwords

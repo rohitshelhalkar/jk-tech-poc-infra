@@ -1,0 +1,92 @@
+# Staging Environment Configuration
+# Copy this file to terraform.tfvars and customize the values
+
+# Project Configuration
+project_name = "user-doc-api"
+environment  = "staging"
+owner        = "Staging Team"
+aws_region   = "us-west-2"
+
+# Network Configuration
+vpc_cidr = "10.1.0.0/16"
+
+# Public subnets for load balancer
+public_subnets = [
+  "10.1.1.0/24",   # us-west-2a
+  "10.1.2.0/24"    # us-west-2b
+]
+
+# Private subnets for application
+private_subnets = [
+  "10.1.10.0/24",  # us-west-2a
+  "10.1.20.0/24"   # us-west-2b
+]
+
+# Database subnets
+database_subnets = [
+  "10.1.100.0/24", # us-west-2a
+  "10.1.200.0/24"  # us-west-2b
+]
+
+# Enable NAT Gateway and VPN for staging
+enable_nat_gateway = true
+enable_vpn_gateway = false
+
+# Security Configuration
+allowed_cidr_blocks = [
+  "203.0.113.0/24"  # CHANGE THIS! Your office IP range
+]
+
+# Database Configuration (Staging optimized)
+db_engine_version           = "15.4"
+db_instance_class          = "db.t3.small"
+db_allocated_storage       = 50
+db_backup_retention_period = 7
+db_backup_window          = "03:00-04:00"
+db_maintenance_window     = "sun:04:00-sun:05:00"
+multi_az                  = true
+
+# Database Credentials
+db_master_username = "postgres"
+db_master_password = "StagingSecurePassword123!"  # CHANGE THIS!
+
+# EFS Configuration
+efs_performance_mode = "generalPurpose"
+efs_throughput_mode  = "bursting"
+
+# ECS Configuration (Staging optimized)
+ecs_min_capacity     = 1
+ecs_max_capacity     = 5
+ecs_desired_capacity = 2
+ecs_cpu_threshold    = 70
+ecs_memory_threshold = 80
+
+# Application Configuration
+jwt_secret = "staging-jwt-secret-at-least-32-characters-long"  # CHANGE THIS!
+use_mock_ingest = "false"
+
+# SSL/TLS Configuration
+ssl_certificate_arn = "arn:aws:acm:us-west-2:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+
+# DNS Configuration
+create_route53_record = true
+route53_zone_id      = "Z1234567890ABC"
+domain_name          = "staging-api.yourdomain.com"
+
+# Monitoring Configuration
+sns_topic_arn = "arn:aws:sns:us-west-2:123456789012:staging-alerts"
+
+# Container Configuration
+container_image_tag = "staging"
+
+# Features for Staging
+enable_spot_instances = false
+enable_cloudfront   = false
+enable_waf         = true
+enable_backup_vault = true
+
+# Staging-specific overrides
+environment_config = {
+  enable_monitoring = true
+  backup_retention  = 7
+}

@@ -1,0 +1,102 @@
+# Production Environment Configuration
+# Copy this file to terraform.tfvars and customize the values
+
+# Project Configuration
+project_name = "user-doc-api"
+environment  = "prod"
+owner        = "Production Team"
+aws_region   = "us-west-2"
+
+# Network Configuration
+vpc_cidr = "10.2.0.0/16"
+
+# Public subnets for load balancer
+public_subnets = [
+  "10.2.1.0/24",   # us-west-2a
+  "10.2.2.0/24",   # us-west-2b
+  "10.2.3.0/24"    # us-west-2c (additional AZ for production)
+]
+
+# Private subnets for application
+private_subnets = [
+  "10.2.10.0/24",  # us-west-2a
+  "10.2.20.0/24",  # us-west-2b
+  "10.2.30.0/24"   # us-west-2c
+]
+
+# Database subnets
+database_subnets = [
+  "10.2.100.0/24", # us-west-2a
+  "10.2.200.0/24", # us-west-2b
+  "10.2.300.0/24"  # us-west-2c
+]
+
+# Production networking
+enable_nat_gateway = true
+enable_vpn_gateway = true
+
+# Security Configuration
+allowed_cidr_blocks = [
+  "203.0.113.0/24",    # Office IP range
+  "198.51.100.0/24"    # Secondary office
+]
+
+# Database Configuration (Production optimized)
+db_engine_version           = "15.4"
+db_instance_class          = "db.r5.large"
+db_allocated_storage       = 100
+db_backup_retention_period = 30
+db_backup_window          = "03:00-04:00"
+db_maintenance_window     = "sun:04:00-sun:05:00"
+multi_az                  = true
+deletion_protection       = true
+
+# Database Credentials
+db_master_username = "postgres"
+db_master_password = "ProductionVerySecurePassword123!"  # CHANGE THIS!
+
+# EFS Configuration
+efs_performance_mode = "generalPurpose"
+efs_throughput_mode  = "provisioned"
+enable_backup_policy = true
+
+# ECS Configuration (Production optimized)
+ecs_min_capacity     = 2
+ecs_max_capacity     = 10
+ecs_desired_capacity = 3
+ecs_cpu_threshold    = 60
+ecs_memory_threshold = 70
+
+# Application Configuration
+jwt_secret = "production-super-secure-jwt-secret-at-least-32-chars"  # CHANGE THIS!
+use_mock_ingest = "false"
+
+# SSL/TLS Configuration
+ssl_certificate_arn = "arn:aws:acm:us-west-2:123456789012:certificate/prod-cert-id"
+
+# DNS Configuration
+create_route53_record = true
+route53_zone_id      = "Z1234567890ABC"
+domain_name          = "api.yourdomain.com"
+
+# Monitoring Configuration
+sns_topic_arn = "arn:aws:sns:us-west-2:123456789012:production-alerts"
+
+# Container Configuration
+container_image_tag = "stable"
+
+# Production Features
+enable_spot_instances = false
+enable_cloudfront   = true
+enable_waf         = true
+enable_backup_vault = true
+enable_deletion_protection = true
+
+# Production-specific overrides
+environment_config = {
+  instance_class     = "db.r5.large"
+  min_capacity      = 2
+  max_capacity      = 10
+  enable_monitoring = true
+  backup_retention  = 30
+}
