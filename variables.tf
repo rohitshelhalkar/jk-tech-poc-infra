@@ -9,7 +9,7 @@ variable "project_name" {
   
   validation {
     condition     = can(regex("^[a-z0-9-]+$", var.project_name))
-    error_message = "Project name must contain only lowercase letters, numbers, and hyphens."
+    error_message = "JK tech POC must contain only lowercase letters, numbers, and hyphens."
   }
 }
 

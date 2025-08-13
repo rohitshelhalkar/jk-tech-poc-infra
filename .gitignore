@@ -13,8 +13,10 @@ terraform.rc
 backend-*.conf
 
 # Environment-specific files
-environments/*/terraform.tfvars
-environments/*/*.tfvars
+# Note: Including terraform.tfvars for demo purposes
+# In production, these should contain sensitive data and be excluded
+!environments/*/terraform.tfvars
+!environments/*/*.tfvars
 !environments/*/*.tfvars.example
 
 # Logs

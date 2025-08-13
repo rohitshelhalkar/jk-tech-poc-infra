@@ -210,7 +210,7 @@ output "environment" {
 }
 
 output "project_name" {
-  description = "Project name"
+  description = "JK tech POC"
   value       = var.project_name
 }
 
